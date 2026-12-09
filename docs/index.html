@@ -11,9 +11,15 @@ TD {
 				
 				
 				
+				
+				
+				
 		background-color : #ffffff; font-size : 90%;
 }
 .BOX{
+				
+				
+				
 				
 				
 				
@@ -33,8 +39,8 @@ TD {
         <TBODY>
           <TR>
             <TD width="20%"><A href="RLOGIN.png"><IMG src="RLOGIN.png" width="30" height="30" border="0"></A></TD>
-            <TD width="60%" align="center"><FONT size="+2"><B>RLogin</B></FONT> (2.32.0)</TD>
-            <TD width="20%" align="right">2026/11/24</TD>
+            <TD width="60%" align="center"><FONT size="+2"><B>RLogin</B></FONT> (2.32.1)</TD>
+            <TD width="20%" align="right">2026/12/09</TD>
           </TR>
         </TBODY>
       </TABLE>
@@ -405,6 +411,11 @@ TD {
                   <TD colspan="3">実行プログラムやソースファイルは、すべてZIPで圧縮しています。解凍してからご利用ください</TD>
                 </TR>
                 <TR>
+                  <TD>Microsoft Storeから</TD>
+                  <TD><A href="https://apps.microsoft.com/detail/9PGM7TD28NHK?hl=ja-jp&gl=JP&ocid=pdpshare">https://apps.microsoft.com/detail/9PGM7TD28NHK...</A></TD>
+                  <TD>バージョン2.32.1</TD>
+                </TR>
+                <TR>
                   <TD>GitHubからダウンロード</TD>
                   <TD><A href="https://github.com/kmiya-culti/RLogin/releases/">https://github.com/kmiya-culti/RLogin/releases/</A></TD>
                   <TD></TD>
@@ -427,7 +438,7 @@ TD {
                 <TR>
                   <TD>ソースファイル(<A href="https://github.com/kmiya-culti/RLogin">GitHub)</A></TD>
                   <TD><A href="http://nanno.bf1.jp/softlib/source/rlogin.zip">http://nanno.bf1.jp/softlib/source/rlogin.zip</A></TD>
-                  <TD>Microsoft Visual Studio 2010</TD>
+                  <TD>Microsoft Visual Studio 2026</TD>
                 </TR>
               </TBODY>
             </TABLE>
@@ -449,6 +460,13 @@ TD {
       <BR>
       <TABLE width="900" cellpadding="5" cellspacing="1" class="BOX">
         <TBODY>
+          <TR>
+            <TD align="center">2026/12/09</TD>
+            <TD align="center"><A href="http://nanno.bf1.jp/softlib/rlogin/2.32.1/">2.32.1</A></TD>
+            <TD>オプション設定の各ダイアログのサイズ設定を変更<BR>
+            SSHエージェントの読み込み処理を修正<BR>
+            openssl-4.1.1(x32のみ3.5.10)に更新</TD>
+          </TR>
           <TR>
             <TD align="center">2026/11/24</TD>
             <TD align="center"><A href="https://github.com/kmiya-culti/RLogin/releases/tag/2.32.0/">2.32.0</A></TD>
@@ -488,14 +506,6 @@ TD {
             openssl-3.5.7に更新</TD>
           </TR>
           <TR>
-            <TD align="center">2026/04/24</TD>
-            <TD align="center"><A href="https://github.com/kmiya-culti/RLogin/releases/tag/2.31.6/">2.31.6</A></TD>
-            <TD>UTF-8でサロゲートする文字が正しく表示されないのを修正<BR>
-            CSIオプション8453(8800 DRCSMMv1)をデフォルトRSTに変更<BR>
-            94文字セットの表示範囲をDRCSMMv1で変化するように変更<BR>
-            openssl-3.5.6に更新</TD>
-          </TR>
-          <TR>
             <TD align="center" colspan="3" height="40"><A href="history.html">すべてのプログラム・ヒストリー</A></TD>
           </TR>
         </TBODY>
@@ -519,28 +529,30 @@ TD {
             <TABLE cellpadding="5" cellspacing="1" width="900" class="BOX">
               <TBODY>
                 <TR>
-                  <TD width="200" rowspan="3" valign="top"><A href="http://www.openssl.org/source/">openssl-3.5.9.tar.gz</A><BR>
+                  <TD width="200" rowspan="3" valign="top"><A href="http://www.openssl.org/source/">openssl-4.1.1.tar.gz</A><BR>
                   <BR>
-                  perl,nasmの実行環境が必要</TD>
+                  perl,nasmの実行環境が必要<BR>
+                  <BR>
+                  x32のみVS2010でコンパイルしていますが新しいライブラリがコンパイル出来ませんので3.5.10になります。</TD>
                   <TD valign="top" width="200">x86用 out32<BR>
                   Visual Studio コマンド <BR>
                   プロンプト (2010)</TD>
-                  <TD width="500" valign="top">rename openssl-3.5.9 openssl-3.5.9-x32<BR>
+                  <TD width="500" valign="top">rename openssl-3.5.10 openssl-3.5.10-x32<BR>
                   perl Configure VC-WIN32 no-shared no-threads no-module enable-legacy -D_WIN32_WINNT=0x0501<BR>
                   nmake</TD>
                 </TR>
                 <TR>
                   <TD valign="top">x64用 out64<BR>
                   Visual Studio x64 Win64 <BR>
-                  コマンド プロンプト (2010)</TD>
+                  コマンド プロンプト</TD>
                   <TD valign="top">perl Configure VC-WIN64A no-shared no-module enable-legacy<BR>
                   nmake</TD>
                 </TR>
                 <TR>
                   <TD valign="top">arm64用 out64<BR>
                   x64_arm64 Cross Tools<BR>
-                  コマンド プロンプト (2022)</TD>
-                  <TD valign="top">rename openssl-3.5.9 openssl-3.5.9-arm64<BR>
+                  コマンド プロンプト</TD>
+                  <TD valign="top">rename openssl-4.1.1 openssl-4.1.1-arm64<BR>
                   perl Configure VC-WIN64-ARM no-shared no-module enable-legacy<BR>
                   nmake</TD>
                 </TR>
@@ -548,7 +560,7 @@ TD {
                   <TD rowspan="2" valign="top"><A href="https://zlib.net/">zlib-1.4.tar.gz</A></TD>
                   <TD valign="top">x86用 x32<BR>
                   Visual Studio コマンド <BR>
-                  プロンプト (2010)</TD>
+                  プロンプト</TD>
                   <TD valign="top">nmake -f win32/Makefile.msc CFLAGS=&quot;/MT /Ox /Ob2 /Oi /Ot /GS- /Gy
                   -W1 /nologo -Fdzlib&quot;<BR>
                   mkdir x32<BR>
@@ -557,7 +569,7 @@ TD {
                 <TR>
                   <TD valign="top">x64用 x64<BR>
                   Visual Studio x64 Win64 <BR>
-                  コマンド プロンプト (2010)</TD>
+                  コマンド プロンプト</TD>
                   <TD valign="top">nmake -f win32/Makefile.msc AS=&quot;ml64&quot; CFLAGS=&quot;/MT /Ox /Ob2
                   /Oi /Ot /GS- /Gy -W1 /nologo -Fdzlib -I.&quot;<BR>
                   mkdir x64<BR>
@@ -570,14 +582,14 @@ TD {
                   <A href="libiconv-1.17.patch">libiconv-1.18.patch</A></TD>
                   <TD valign="top">x86用 lib\x32<BR>
                   Visual Studio コマンド <BR>
-                  プロンプト (2010)</TD>
+                  プロンプト</TD>
                   <TD valign="top">cd libiconv-1.18/lib<BR>
                   nmake -f Makefile.ms x32</TD>
                 </TR>
                 <TR>
                   <TD valign="top">x64用 lib\x64<BR>
                   Visual Studio x64 Win64 <BR>
-                  コマンド プロンプト (2010)</TD>
+                  コマンド プロンプト</TD>
                   <TD valign="top">cd libiconv-1.18/lib<BR>
                   nmake -f Makefile.ms x64</TD>
                 </TR>
@@ -618,7 +630,7 @@ TD {
         <TBODY>
           <TR>
             <TD>
-            <P>OpenSSL 3.5.9 29 Sep 2026<BR>
+            <P>OpenSSL 4.1.1 1 Dec 2026<BR>
             Copyright (c) 1998-2026 The OpenSSL Project<BR>
             Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson<BR>
             All rights reserved.<BR>

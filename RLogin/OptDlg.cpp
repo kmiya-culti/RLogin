@@ -187,7 +187,8 @@ BOOL COptDlg::CreatePage(int nPage)
 	m_Frame.ClientToScreen(frame);
 	ScreenToClient(frame);
 	frame.InflateRect(-1, -1);
-	pPage->MoveWindow(frame, FALSE);
+	// pPage->MoveWindow(frame, FALSE);
+	pPage->SetWindowPos(&wndTop, frame.left, frame.top, frame.Width(), frame.Height(), SWP_NOACTIVATE | SWP_FRAMECHANGED);
 
 	return TRUE;
 }
@@ -310,7 +311,8 @@ BOOL COptDlg::OnInitDialog()
 			pPage->ModifyStyle(WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_DLGFRAME | WS_POPUP | WS_BORDER, WS_CHILD);
 			pPage->ModifyStyleEx(WS_EX_DLGMODALFRAME | WS_EX_WINDOWEDGE | WS_EX_CLIENTEDGE, 0);
 			pPage->SetParent(this);
-			pPage->MoveWindow(frame, FALSE);
+			//pPage->MoveWindow(frame, FALSE);
+			pPage->SetWindowPos(&wndTop, frame.left, frame.top, frame.Width(), frame.Height(), SWP_NOACTIVATE | SWP_FRAMECHANGED);
 		}
 
 		if ( size.cx < pageSize.cx )
@@ -396,11 +398,11 @@ BOOL COptDlg::OnInitDialog()
 
 	m_bOptFixed = m_pEntry->m_bOptFixed;
 
-	SetActivePage(0);
-	m_Tree.SetFocus();
-
 	// CharSetPage‚Ì‰Šú‰»‚ª’x‚¢‚Ì‚Åæ‚Éì¬
 	CreatePage(10);
+
+	SetActivePage(0);
+	m_Tree.SetFocus();
 
 	SetSaveProfile(_T("OptDlg"));
 	SetLoadPosition(LOADPOS_PARENT);

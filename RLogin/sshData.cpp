@@ -3243,7 +3243,7 @@ int CIdKey::GetBlob(CBuffer *bp)
 
 	bp->GetStr(str);
 
-	if ( !GetTypeFromName(MbsToTstr(str), type, m_Nid) )
+	if ( !GetTypeFromName(Utf8ToTstr(str), type, m_Nid) )
 		return FALSE;
 
 #ifdef	USE_X509

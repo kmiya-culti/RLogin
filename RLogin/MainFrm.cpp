@@ -1586,8 +1586,6 @@ BOOL CMainFrame::AgeantInit()
 	int ctype, type;
 	int count = 0;
 	CBuffer in, out;
-	CIdKey key;
-	CBuffer blob;
 	CStringA name;
 
 	for ( i = 0 ; i < m_IdKeyTab.GetSize() ; i++ ) {
@@ -1619,9 +1617,12 @@ BOOL CMainFrame::AgeantInit()
 		try {
 			mx = out.Get32Bit();
 			for ( n = 0 ; n < mx ; n++ ) {
+				CIdKey key;
+				CBuffer blob;
+
 				out.GetBuf(&blob);
 				out.GetStr(name);
-				key.m_Name = MbsToTstr(name);
+				key.m_Name = Utf8ToTstr(name);
 				key.m_bSecInit = TRUE;
 				key.m_AgeantType = ctype;
 				if ( !key.GetBlob(&blob) )

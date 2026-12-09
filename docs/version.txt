@@ -1,1 +1,1 @@
-RLogin	2.32.0	2026/11/24	https://github.com/kmiya-culti/RLogin/releases/
+RLogin	2.32.1	2026/12/09	https://github.com/kmiya-culti/RLogin/releases/
